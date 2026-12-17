@@ -76,8 +76,8 @@ export function hashText(text: string): string {
 
 export function compactReply(text: string, maxLen = 140): string {
   const cleaned = (text || '')
-    .replace(/```[\s\S]*?```/g, ' [代码段] ')
-    .replace(/```[\s\S]*$/g, ' [代码段] ')
+    .replace(/```[\s\S]*?```/g, ' [程式碼片段] ')
+    .replace(/```[\s\S]*$/g, ' [程式碼片段] ')
     // Linear-time markdown link stripping (angle-bracket paths, nested parens, and truncated unclosed links).
     .replace(/\[([^\]]+)\]\(<[^>\n]+>\)/g, '$1')
     .replace(/\[([^\]]+)\]\([^()\n]*(?:\([^()\n]*\)[^()\n]*)*\)/g, '$1')
@@ -812,7 +812,7 @@ export function buildCards(
       workspace: s.workspace,
       repo: s.repo,
       paneKey: s.paneKey,
-      title: s.title || s.workspace || '未命名对话',
+      title: s.title || s.workspace || '未命名對話',
       replyPreview: compactReply(s.lastAssistantMessage),
       updatedAt: s.updatedAt,
       reviewSinceAt: rec?.reviewSinceAt ?? null,

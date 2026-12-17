@@ -1576,6 +1576,16 @@ describe('review state machine', () => {
     const bareSidebarTree = '88 outline row 工作中 审查看板插件主控 model-pro 1m'
     assert.deepEqual(findChatElementInTree(bareSidebarTree, '审查看板插件主控'), { index: 88, via: 'sidebar' })
 
+    // Traditional Chinese Orca UI: tab chrome reads 關閉分頁 instead of 关闭选项卡
+    const zhTwTree = [
+      '186 sortable 工作中 研究orca審查面板如果想改成繁體中文需要處理哪些東西 關閉分頁 研究orca審查面板如果想改成繁體中文需要處理哪些東西',
+      '188 按鈕 關閉分頁 研究orca審查面板如果想改成繁體中文需要處理哪些東西'
+    ].join('\n')
+    assert.deepEqual(
+      findChatElementInTree(zhTwTree, '研究orca審查面板如果想改成繁體中文需要處理哪些東西'),
+      { index: 186, via: 'tab' }
+    )
+
     // Parsed structworker_ and dispatch: handles from mail envelopes
     const swParsed = parseInterAgentPrompt(
       '──── From: STRUCTWORKER_SAMPLE (structworker_80000001-aaaa-4aaa-8aaa-000000000003) (worker_done) ──── ok'

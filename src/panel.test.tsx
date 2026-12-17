@@ -98,7 +98,7 @@ test('hides Completed module by default and completes a review card on button pr
           cards: snap.cards.map((c) => (c.id === id ? { ...c, bucket: 'done', completedAt: 1796400200000 } : c)),
           counts: { review: 0, working: 1, done: 2 }
         }
-        return { ok: true, message: '已确认完成', snapshot: next }
+        return { ok: true, message: '已確認完成', snapshot: next }
       }
     }
   })
@@ -111,11 +111,11 @@ test('hides Completed module by default and completes a review card on button pr
   assert.equal(panel.find({ text: /日志采集与告警复测/ }), null)
   assert.equal(panel.find({ text: /已完成（/ }), null)
 
-  // Press 确认完成 -> disappears from Review without leaving a stale banner.
-  await panel.press({ role: 'button', text: /确认完成/ })
+  // Press 確認完成 -> disappears from Review without leaving a stale banner.
+  await panel.press({ role: 'button', text: /確認完成/ })
   assert.equal(completedCalled, 'c-review')
   assert.equal(panel.find({ text: /首页导航改版/ }), null)
-  assert.equal(panel.find({ text: /已确认完成/ }), null)
+  assert.equal(panel.find({ text: /已確認完成/ }), null)
   assert.deepEqual(panel.errors, [])
   assert.deepEqual(panel.warnings, [])
   assert.deepEqual(panel.refusals, [])
@@ -132,14 +132,14 @@ test('filters cards by workspace selection and shows Completed only when enabled
   panel = await mount(panelModule, { host })
   assert.ok(panel.find({ text: /已完成（1）/ }))
 
-  await panel.select({ label: '筛选工作区' }, '前端改版')
+  await panel.select({ label: '篩選工作區' }, '前端改版')
   assert.ok(panel.find({ text: /首页导航改版/ }))
   assert.equal(panel.find({ text: /自动化部署流水线重构/ }), null)
 
   // Selecting a workspace with 0 review cards shows quick jump back to all workspaces.
-  await panel.select({ label: '筛选工作区' }, '后端接口服务')
-  assert.ok(panel.find({ role: 'button', text: /查看全部工作区（1）/ }))
-  await panel.press({ role: 'button', text: /查看全部工作区（1）/ })
+  await panel.select({ label: '篩選工作區' }, '后端接口服务')
+  assert.ok(panel.find({ role: 'button', text: /查看全部工作區（1）/ }))
+  await panel.press({ role: 'button', text: /查看全部工作區（1）/ })
   assert.ok(panel.find({ text: /首页导航改版/ }))
 
   assert.deepEqual(panel.errors, [])
