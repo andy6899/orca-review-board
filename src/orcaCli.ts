@@ -1355,7 +1355,7 @@ export function createOrcaCliAdapter(): OrcaCliAdapter {
     async readLatestReply(sessionId: string): Promise<{ ok: boolean; text: string; error?: string }> {
       const res = await runOrcaJson(['agent', 'read', '--json', '--id', formatSessionRef(sessionId), '--limit', '100'])
       if (!res.ok) {
-        return { ok: false, text: '', error: res.error || '讀取對話記錄失敗' }
+        return { ok: false, text: '', error: res.error || '讀取對話紀錄失敗' }
       }
       const entries = ((res.result as { entries?: { kind?: string; role?: string; text?: string }[] } | null)?.entries ?? [])
       for (let i = entries.length - 1; i >= 0; i -= 1) {
