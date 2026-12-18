@@ -30,25 +30,25 @@
 
 開啟任一 Orca 對話框，直接傳送：
 
-> 幫我安裝並啟用 Orca 外掛 `ahang008/orca-review-board`
+> 幫我安裝並啟用 Orca 外掛 `andy6899/orca-review-board`
 
 Agent 會呼叫 Orca 官方外掛指令，列出本外掛申請的 6 項本機權限並請你確認，確認後即可自動安裝並啟用。
 
 ### 方式二：終端機一行指令安裝
 
 ```bash
-orca plugin install ahang008/orca-review-board
+orca plugin install andy6899/orca-review-board
 ```
 
 首次安裝時，因為外掛包含背景狀態同步程序，Orca 會先安全攔截，並印出權限清單與一條帶有 `--approve <指紋>` 的確認指令；核對無誤後，複製並執行那條指令即可啟用。之後升級只需執行：
 
 ```bash
-orca plugin update ahang008.review-board
+orca plugin update andy6899.review-board
 ```
 
 ### 方式三：圖形介面安裝
 
-在 Orca 中開啟 **Settings -> Plugins -> Install from GitHub**，輸入 `ahang008/orca-review-board`，依提示授權即可。
+在 Orca 中開啟 **Settings -> Plugins -> Install from GitHub**，輸入 `andy6899/orca-review-board`，依提示授權即可。
 
 ## 權限與隱私說明
 
@@ -78,12 +78,12 @@ orca plugin update ahang008.review-board
 
 No `npx` or build step required (Orca `>= 1.4.248`). Either ask any agent inside Orca:
 
-> Install and enable Orca plugin `ahang008/orca-review-board`
+> Install and enable Orca plugin `andy6899/orca-review-board`
 
 Or install directly via the Orca CLI:
 
 ```bash
-orca plugin install ahang008/orca-review-board
+orca plugin install andy6899/orca-review-board
 ```
 
 Approve the listed local permissions with the `--approve` command printed by Orca, then press `Cmd+Option+R` (or click the status bar badge) to toggle the board.
